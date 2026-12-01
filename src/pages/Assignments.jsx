@@ -174,7 +174,7 @@ function Assignments() {
             </label>
             <label>
               Due date
-              <input type="date" name="dueDate" value={form.dueDate} onChange={handleChange} min={todayString()} />
+              <input type="date" name="dueDate" value={form.dueDate} onChange={handleChange} min={editingId === null ? todayString() : undefined} />
             </label>
           </div>
           <div className="assignment-form-row">

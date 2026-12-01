@@ -72,7 +72,7 @@ function Subjects() {
     return defaultSubjects;
   });
 
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false);\n  const [editingSubjectId, setEditingSubjectId] = useState(null);
 
   const [formData, setFormData] = useState({
     name: "",

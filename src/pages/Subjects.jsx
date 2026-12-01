@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { readSubjectsFromStorage } from "../utils/subjectStorage";
 
 const defaultSubjects = [
   {
@@ -58,19 +59,9 @@ const defaultSubjects = [
 ];
 
 function Subjects() {
-  const [subjects, setSubjects] = useState(() => {
-    const savedSubjects = localStorage.getItem("campusAI_subjects");
-
-    if (savedSubjects) {
-      try {
-        return JSON.parse(savedSubjects);
-      } catch {
-        return defaultSubjects;
-      }
-    }
-
-    return defaultSubjects;
-  });
+  const [subjects, setSubjects] = useState(() =>
+    readSubjectsFromStorage(localStorage, defaultSubjects)
+  );
 
   const [showModal, setShowModal] = useState(false);
   const [editingSubjectId, setEditingSubjectId] = useState(null);

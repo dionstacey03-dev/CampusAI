@@ -1,4 +1,18 @@
-import { useState } from "react";\n\nfunction readSubjectCount() {\n  try {\n    const saved = localStorage.getItem("campusAI_subjects");\n    if (!saved) return 6;\n    const parsed = JSON.parse(saved);\n    return Array.isArray(parsed) ? parsed.length : 6;\n  } catch {\n    return 6;\n  }\n}\n\nfunction Dashboard() {\n  const [subjectCount] = useState(readSubjectCount);
+import { useState } from "react";
+
+function readSubjectCount() {
+  try {
+    const saved = localStorage.getItem("campusAI_subjects");
+    if (!saved) return 6;
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed.length : 6;
+  } catch {
+    return 6;
+  }
+}
+
+function Dashboard() {
+  const [subjectCount] = useState(readSubjectCount);
   return (
     <>
       <header>

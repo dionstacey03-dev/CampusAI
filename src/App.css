@@ -1140,3 +1140,35 @@ progress::-moz-progress-bar {
     transition: none;
   }
 }
+
+
+/* SUBJECT CARD ACTIONS */
+.subject-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.subject-card-actions .subject-open-button {
+  flex: 1;
+}
+
+.subject-delete-button {
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  background: rgba(127, 29, 29, 0.12);
+  color: #fca5a5;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.subject-delete-button:hover {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+@media (max-width: 420px) {
+  .subject-card-actions {
+    flex-direction: column;
+  }
+}

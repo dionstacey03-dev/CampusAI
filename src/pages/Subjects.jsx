@@ -105,6 +105,7 @@ function Subjects() {
       return;
     }
 
+    const existingSubject = subjects.find((subject) => subject.id === editingSubjectId);
     const newSubject = {
       id: editingSubjectId ?? Date.now(),
       icon: formData.icon || "📚",
@@ -113,8 +114,8 @@ function Subjects() {
       description:
         formData.description.trim() ||
         "No description added yet.",
-      progress: 0,
-      resources: 0,
+      progress: existingSubject?.progress ?? 0,
+      resources: existingSubject?.resources ?? 0,
     };
 
     setSubjects((current) => editingSubjectId === null

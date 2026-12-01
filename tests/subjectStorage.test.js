@@ -9,7 +9,7 @@ function storage(value) {
 
 test("uses defaults when storage is empty or malformed", () => {
   assert.equal(readSubjectsFromStorage(storage(null), defaults), defaults);
-  assert.equal(readSubjectsFromStorage(storage("{broken"), defaults);
+  assert.equal(readSubjectsFromStorage(storage("{broken"), defaults), defaults);
   assert.equal(readSubjectsFromStorage(storage('{"not":"an array"}'), defaults), defaults);
 });
 

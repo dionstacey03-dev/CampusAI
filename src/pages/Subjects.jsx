@@ -73,6 +73,7 @@ function Subjects() {
   });
 
   const [showModal, setShowModal] = useState(false);
+  const [editingSubjectId, setEditingSubjectId] = useState(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -104,22 +105,23 @@ function Subjects() {
       return;
     }
 
+    const existingSubject = subjects.find((subject) => subject.id === editingSubjectId);
     const newSubject = {
-      id: Date.now(),
+      id: editingSubjectId ?? Date.now(),
       icon: formData.icon || "📚",
       name: formData.name.trim(),
       code: formData.code.trim().toUpperCase(),
       description:
         formData.description.trim() ||
         "No description added yet.",
-      progress: 0,
-      resources: 0,
+      progress: existingSubject?.progress ?? 0,
+      resources: existingSubject?.resources ?? 0,
     };
 
-    setSubjects((current) => [
-      ...current,
-      newSubject,
-    ]);
+    setSubjects((current) => editingSubjectId === null
+      ? [...current, newSubject]
+      : current.map((subject) => subject.id === editingSubjectId ? newSubject : subject)
+    );
 
     setFormData({
       name: "",
@@ -129,10 +131,28 @@ function Subjects() {
     });
 
     setShowModal(false);
+    setEditingSubjectId(null);
+  }
+
+  function openEditModal(subject) {
+    setEditingSubjectId(subject.id);
+    setFormData({
+      name: subject.name,
+      code: subject.code,
+      description: subject.description,
+      icon: subject.icon,
+    });
+    setShowModal(true);
+  }
+
+  function handleDelete(subject) {
+    if (!window.confirm(`Delete ${subject.name}? This cannot be undone.`)) return;
+    setSubjects((current) => current.filter((item) => item.id !== subject.id));
   }
 
   function closeModal() {
     setShowModal(false);
+    setEditingSubjectId(null);
 
     setFormData({
       name: "",
@@ -262,12 +282,23 @@ function Subjects() {
 
             </div>
 
-            <button
-              type="button"
-              className="subject-open-button"
-            >
-              Open Subject →
-            </button>
+            <div className="subject-card-actions">
+              <button
+                type="button"
+                className="subject-open-button"
+                onClick={() => openEditModal(subject)}
+              >
+                Edit Subject
+              </button>
+              <button
+                type="button"
+                className="subject-delete-button"
+                onClick={() => handleDelete(subject)}
+                aria-label={`Delete ${subject.name}`}
+              >
+                Delete
+              </button>
+            </div>
 
           </article>
         ))}
@@ -297,7 +328,7 @@ function Subjects() {
                 </p>
 
                 <h2>
-                  Add New Subject
+                  {editingSubjectId === null ? "Add New Subject" : "Edit Subject"}
                 </h2>
               </div>
 
@@ -407,7 +438,7 @@ function Subjects() {
                   type="submit"
                   className="primary-button"
                 >
-                  Add Subject
+                  {editingSubjectId === null ? "Add Subject" : "Save Changes"}
                 </button>
 
               </div>

@@ -1,4 +1,18 @@
+import { useState } from "react";
+
+function readSubjectCount() {
+  try {
+    const saved = localStorage.getItem("campusAI_subjects");
+    if (!saved) return 6;
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed.length : 6;
+  } catch {
+    return 6;
+  }
+}
+
 function Dashboard() {
+  const [subjectCount] = useState(readSubjectCount);
   return (
     <>
       <header>
@@ -29,7 +43,7 @@ function Dashboard() {
 
           <div>
             <p>Subjects</p>
-            <h2>6</h2>
+            <h2>{subjectCount}</h2>
           </div>
         </div>
 
@@ -38,7 +52,7 @@ function Dashboard() {
 
           <div>
             <p>Assignments</p>
-            <h2>4</h2>
+            <h2>—</h2>
           </div>
         </div>
 
@@ -47,7 +61,7 @@ function Dashboard() {
 
           <div>
             <p>Upcoming Exams</p>
-            <h2>3</h2>
+            <h2>—</h2>
           </div>
         </div>
 
@@ -56,7 +70,7 @@ function Dashboard() {
 
           <div>
             <p>Study Streak</p>
-            <h2>7 days</h2>
+            <h2>—</h2>
           </div>
         </div>
       </section>

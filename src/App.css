@@ -1080,3 +1080,95 @@ progress::-moz-progress-bar {
     width: 100%;
   }
 }
+
+/* RESPONSIVE MOBILE NAVIGATION */
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-nav {
+    position: fixed;
+    z-index: 900;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px;
+    background: rgba(15, 17, 26, 0.94);
+    border: 1px solid #2a2d40;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 11px;
+    color: #9298ad;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-nav-link.active {
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.2);
+  }
+
+  .mobile-nav-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .main-content {
+    padding-bottom: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-link {
+    transition: none;
+  }
+}
+
+
+/* SUBJECT CARD ACTIONS */
+.subject-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.subject-card-actions .subject-open-button {
+  flex: 1;
+}
+
+.subject-delete-button {
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  background: rgba(127, 29, 29, 0.12);
+  color: #fca5a5;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.subject-delete-button:hover {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+@media (max-width: 420px) {
+  .subject-card-actions {
+    flex-direction: column;
+  }
+}

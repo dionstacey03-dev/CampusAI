@@ -1,8 +1,8 @@
 # CampusAI
 
 <p align="center">
-  <strong>A focused workspace for university life.</strong><br />
-  Organize your subjects and build a more intentional study routine.
+  <strong>Your focused workspace for university life.</strong><br />
+  Organize subjects, track coursework, and build a more intentional study routine.
 </p>
 
 <p align="center">
@@ -15,49 +15,50 @@
 
 ## Overview
 
-CampusAI is a student-focused dashboard designed to bring study-related tools into one place. The project is being developed incrementally, starting with a responsive interface and subject management before expanding into planner, assignment, exam, and AI-powered study workflows.
+CampusAI is a responsive student workspace built with React and Vite. It brings subject management and coursework tracking into a single interface, with additional study tools planned as the project evolves.
 
-> **Project status:** Early development. Some screens are currently placeholders, and the application does not yet have a backend or user accounts.
+> **Current status:** Frontend application in active development. Subject and assignment data are stored locally in the browser. There is no backend, authentication, cloud sync, or live AI integration yet.
 
-## Features
+## Available features
 
-### Available now
-- **Responsive dashboard** with navigation for desktop and mobile.
-- **Subject management** to add, edit, and delete subjects.
-- **Browser persistence** for subject data using local storage.
-- **Dynamic subject count** on the dashboard based on saved subjects.
-- **Responsive mobile navigation** with safe-area spacing.
+- Responsive dashboard with desktop sidebar and mobile bottom navigation.
+- Create, edit, and delete university subjects.
+- Persist subject data in browser local storage.
+- Create, edit, delete, complete, and filter assignments.
+- Track due dates, priorities, notes, and overdue coursework.
+- Dashboard summaries and upcoming deadlines derived from saved browser data.
+- Defensive normalization for malformed or legacy subject storage.
 
-### In progress / planned
-- Study planner and calendar workflows.
-- Assignment tracking and deadlines.
+## Planned modules
+
+- Study planner and calendar.
 - Exam scheduling and revision planning.
 - StudyLens learning tools.
-- AI study assistant.
+- AI study assistant with a properly secured backend integration.
+- Authentication and cross-device synchronization.
 
-Dashboard values for assignments, exams, and study streaks are not yet connected to real data and are shown as unavailable.
+These modules are not represented as working features until their functionality is implemented.
 
 ## Tech stack
 
 | Technology | Purpose |
 | --- | --- |
-| React 19 | UI components |
+| React 19 | User interface |
 | Vite | Development server and production build |
 | React Router 7 | Client-side routing |
 | JavaScript (ES modules) | Application logic |
-| CSS | Styling and responsive layout |
-| oxlint | Code linting |
+| CSS | Responsive visual system |
+| oxlint | Linting |
+| Node.js test runner | Unit tests |
 
 ## Getting started
 
-### Prerequisites
+### Requirements
 
-- Node.js (a current version compatible with the installed Vite release)
+- Node.js compatible with the installed Vite release
 - npm
 
-### Installation
-
-Clone the repository and install dependencies:
+### Install
 
 ```bash
 git clone https://github.com/dionstacey03-dev/CampusAI.git
@@ -65,73 +66,67 @@ cd CampusAI
 npm ci
 ```
 
-### Run the development server
+### Run locally
 
 ```bash
 npm run dev
 ```
 
-Open the local address printed in your terminal. Vite commonly uses:
+Open the local URL printed by Vite (commonly `http://localhost:5173`).
 
-```text
-http://localhost:5173
-```
-
-## Available scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run lint` | Run oxlint |
-| `npm run build` | Create an optimized production build |
-| `npm run preview` | Preview the production build locally |
-
-Before submitting changes, run:
+## Quality checks
 
 ```bash
 npm run lint
+npm run test
 npm run build
 ```
 
-## Data and limitations
+GitHub Actions runs these checks for pushes to `main` and pull requests targeting `main`.
 
-- Subject information is saved in the browser's local storage.
-- Data is local to the browser and device; it is not synchronized across devices.
-- Clearing browser site data may remove saved subjects.
-- Authentication, cloud storage, and a backend API are not implemented yet.
-- Planner, assignment, exam, StudyLens, and AI Assistant capabilities are still under development.
+## Deployment
 
-## Roadmap
+CampusAI is a static Vite application and can be deployed to Vercel.
 
-- [x] Responsive navigation foundation
-- [x] Create, edit, and delete subjects
-- [x] Display the saved subject count
-- [ ] Build a functional study planner
-- [ ] Add assignment management and deadline tracking
-- [ ] Add exam schedules and revision planning
-- [ ] Connect dashboard metrics to real study data
-- [ ] Design and implement backend persistence and account sync
-- [ ] Introduce AI study features when the core workflows are ready
+- **Framework preset:** Vite
+- **Root directory:** repository root
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Install command:** `npm ci`
+
+The included `vercel.json` rewrite supports React Router routes on direct navigation and refresh. No environment variables are required for the current frontend-only version.
+
+## Data and privacy notes
+
+- Subjects and assignments are stored in the current browser's local storage.
+- Data does not sync between browsers or devices.
+- Clearing site data can remove locally stored records.
+- Do not store passwords, sensitive personal information, or confidential academic records in this frontend-only build.
+- A future AI integration must keep provider API keys on a server, never in browser code.
+
+## Project roadmap
+
+- [x] Responsive desktop and mobile navigation
+- [x] Subject create, edit, and delete
+- [x] Assignment create, edit, delete, and completion
+- [x] Assignment filters and due-date labels
+- [x] Automated lint, unit-test, and production-build checks
+- [ ] Functional study planner
+- [ ] Exam and revision management
+- [ ] StudyLens workflows
+- [ ] Secure AI assistant backend
+- [ ] Authentication and cloud persistence
 
 ## Contributing
 
-CampusAI is an evolving project. If you'd like to contribute:
-
 1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes and keep them focused.
-4. Run lint and build checks.
-5. Open a pull request with a clear summary and testing notes.
+2. Create a focused feature branch.
+3. Make and test your changes.
+4. Run lint, tests, and the production build.
+5. Open a pull request with a clear summary and validation notes.
 
-For bugs or feature ideas, please open an [issue](https://github.com/dionstacey03-dev/CampusAI/issues).
+Report bugs or suggest improvements through [GitHub Issues](https://github.com/dionstacey03-dev/CampusAI/issues).
 
 ## Author
 
-**Dion Stacey Sellar**  
-[GitHub](https://github.com/dionstacey03-dev)
-
----
-
-<p align="center">
-  Made to make student life a little more organized.
-</p>
+**Dion Stacey Sellar** · [GitHub](https://github.com/dionstacey03-dev)

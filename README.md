@@ -27,14 +27,17 @@ CampusAI is a responsive student workspace built with React and Vite. It brings 
 - Create, edit, delete, complete, and filter assignments.
 - Track due dates, priorities, notes, and overdue coursework.
 - Dashboard summaries and upcoming deadlines derived from saved browser data.
+- Study Planner with editable sessions, subject selection, duration totals, and upcoming/past filters.
+- Exam Centre with subject-linked exam records, revision topics, venue details, and live countdowns.
+- StudyLens local TXT/Markdown/CSV reader with editable extracted text and a quick outline.
+- Offline study helper with revision structures, active-recall prompts, and flashcard templates.
 - Defensive normalization for malformed or legacy subject storage.
 
 ## Planned modules
 
-- Study planner and calendar.
-- Exam scheduling and revision planning.
-- StudyLens learning tools.
-- AI study assistant with a properly secured backend integration.
+- Calendar integration and recurring study sessions.
+- PDF/DOCX document parsing and AI-powered StudyLens analysis.
+- Secure AI study assistant backend integration.
 - Authentication and cross-device synchronization.
 
 These modules are not represented as working features until their functionality is implemented.
@@ -111,10 +114,12 @@ The included `vercel.json` rewrite supports React Router routes on direct naviga
 - [x] Assignment create, edit, delete, and completion
 - [x] Assignment filters and due-date labels
 - [x] Automated lint, unit-test, and production-build checks
-- [ ] Functional study planner
-- [ ] Exam and revision management
-- [ ] StudyLens workflows
-- [ ] Secure AI assistant backend
+- [x] Local study planner and session tracking
+- [x] Exam schedule and countdowns
+- [x] Local StudyLens text outline
+- [x] Offline study helper
+- [ ] Secure AI assistant backend and generated responses
+- [ ] PDF/DOCX document processing
 - [ ] Authentication and cloud persistence
 
 ## Contributing

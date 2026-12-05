@@ -109,10 +109,22 @@ function Dashboard() {
         <div className="panel">
           <h2>Keep your momentum</h2>
           <p className="panel-copy">A little progress every day adds up. Start by recording the work you need to complete.</p>
-          <div className="quick-actions">
-            <Link to="/assignments">＋ Add assignment</Link>
-            <Link to="/subjects">＋ Add subject</Link>
-            <Link to="/study-planner">Open study planner</Link>
+          <div className="quick-actions" aria-label="Quick actions">
+            <Link to="/assignments">
+              <span className="quick-action-icon" aria-hidden="true">＋</span>
+              <span className="quick-action-copy"><strong>Add assignment</strong><small>Track your coursework</small></span>
+              <span className="quick-action-arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link to="/subjects">
+              <span className="quick-action-icon" aria-hidden="true">▦</span>
+              <span className="quick-action-copy"><strong>Add subject</strong><small>Organize your modules</small></span>
+              <span className="quick-action-arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link to="/study-planner">
+              <span className="quick-action-icon" aria-hidden="true">◷</span>
+              <span className="quick-action-copy"><strong>Study planner</strong><small>Plan your next session</small></span>
+              <span className="quick-action-arrow" aria-hidden="true">↗</span>
+            </Link>
           </div>
           <p className="data-note">Your information is stored in this browser on this device. Cloud sync is not available yet.</p>
         </div>

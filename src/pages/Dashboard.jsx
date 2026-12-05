@@ -1,33 +1,52 @@
-import { useState } from "react";
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
 
-function readSubjectCount() {
+function readArray(key) {
   try {
-    const saved = localStorage.getItem("campusAI_subjects");
-    if (!saved) return 6;
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed.length : 6;
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
   } catch {
-    return 6;
+    return [];
   }
 }
 
 function Dashboard() {
-  const [subjectCount] = useState(readSubjectCount);
+  const subjects = useMemo(() => readArray("campusAI_subjects"), []);
+  const assignments = useMemo(() => readArray("campusAI_assignments"), []);
+  const pendingAssignments = assignments.filter((item) => !item.completed);
+  const completedAssignments = assignments.filter((item) => item.completed);
+  const upcomingAssignments = pendingAssignments
+    .filter((item) => item.dueDate)
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+    .slice(0, 3);
+
+  const today = new Date();
+  const dateLabel = new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(today);
+
+  function dueLabel(date) {
+    const due = new Date(`${date}T00:00:00`);
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const days = Math.round((due - start) / 86400000);
+    if (days < 0) return `${Math.abs(days)} day${days === -1 ? "" : "s"} overdue`;
+    if (days === 0) return "Due today";
+    if (days === 1) return "Due tomorrow";
+    return `Due in ${days} days`;
+  }
+
   return (
     <>
       <header>
         <div>
-          <p className="welcome">WELCOME BACK</p>
-          <h1>Good afternoon, Dion 👋</h1>
-
-          <p className="subtitle">
-            Here's what's happening with your studies today.
-          </p>
+          <p className="welcome">YOUR CAMPUS WORKSPACE</p>
+          <h1>Welcome back, Dion 👋</h1>
+          <p className="subtitle">{dateLabel} · Make today count.</p>
         </div>
-
         <div className="profile">
           <div className="avatar">DS</div>
-
           <div>
             <strong>Dion Stacey</strong>
             <p>Software Engineering</p>
@@ -35,253 +54,68 @@ function Dashboard() {
         </div>
       </header>
 
-      {/* STATISTICS */}
-
-      <section className="stats">
-        <div className="stat-card">
-          <span>📚</span>
-
-          <div>
-            <p>Subjects</p>
-            <h2>{subjectCount}</h2>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <span>📝</span>
-
-          <div>
-            <p>Assignments</p>
-            <h2>—</h2>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <span>🎓</span>
-
-          <div>
-            <p>Upcoming Exams</p>
-            <h2>—</h2>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <span>🔥</span>
-
-          <div>
-            <p>Study Streak</p>
-            <h2>—</h2>
-          </div>
-        </div>
+      <section className="stats" aria-label="Study overview">
+        <div className="stat-card"><span aria-hidden="true">📚</span><div><p>Subjects</p><h2>{subjects.length}</h2></div></div>
+        <div className="stat-card"><span aria-hidden="true">📝</span><div><p>Total assignments</p><h2>{assignments.length}</h2></div></div>
+        <div className="stat-card"><span aria-hidden="true">⏳</span><div><p>Pending</p><h2>{pendingAssignments.length}</h2></div></div>
+        <div className="stat-card"><span aria-hidden="true">✓</span><div><p>Completed</p><h2>{completedAssignments.length}</h2></div></div>
       </section>
 
-      {/* DASHBOARD */}
-
       <section className="dashboard-grid">
-
-        {/* TODAY'S PLAN */}
-
         <div className="panel">
           <div className="panel-heading">
-            <h2>Today's Plan</h2>
-
-            <button type="button">
-              View Planner
-            </button>
+            <h2>Upcoming deadlines</h2>
+            <Link className="panel-link" to="/assignments">View assignments →</Link>
           </div>
-
-          <div className="task">
-            <span className="task-time">
-              10:00
-            </span>
-
-            <div>
-              <strong>
-                Programming Fundamentals
-              </strong>
-
-              <p>
-                Practice Python loops and functions
-              </p>
+          {upcomingAssignments.length ? upcomingAssignments.map((item) => (
+            <article className="deadline" key={item.id}>
+              <div><strong>{item.title}</strong><p>{item.subject || "No subject"} · {new Date(`${item.dueDate}T00:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</p></div>
+              <span>{dueLabel(item.dueDate)}</span>
+            </article>
+          )) : (
+            <div className="dashboard-empty">
+              <span aria-hidden="true">✨</span>
+              <strong>No upcoming deadlines</strong>
+              <p>Add an assignment with a due date and it will appear here.</p>
+              <Link className="text-action" to="/assignments">Add an assignment →</Link>
             </div>
-          </div>
-
-          <div className="task">
-            <span className="task-time">
-              14:00
-            </span>
-
-            <div>
-              <strong>
-                Mathematics
-              </strong>
-
-              <p>
-                Review matrices and complex numbers
-              </p>
-            </div>
-          </div>
-
-          <div className="task">
-            <span className="task-time">
-              19:00
-            </span>
-
-            <div>
-              <strong>
-                Database Management
-              </strong>
-
-              <p>
-                Study SQL queries
-              </p>
-            </div>
-          </div>
+          )}
         </div>
-
-        {/* AI ASSISTANT */}
 
         <div className="panel ai-panel">
-          <div className="ai-icon">
-            ✦
-          </div>
-
-          <p className="ai-label">
-            CAMPUS AI
-          </p>
-
-          <h2>
-            Your AI Study Assistant
-          </h2>
-
-          <p>
-            Ask questions, understand difficult topics,
-            create study notes and prepare for exams.
-          </p>
-
-          <button
-            type="button"
-            className="ai-button"
-          >
-            Ask CampusAI →
-          </button>
+          <div className="ai-icon" aria-hidden="true">✦</div>
+          <p className="ai-label">CAMPUS AI · IN DEVELOPMENT</p>
+          <h2>Your study companion</h2>
+          <p>The AI assistant is being prepared. For now, organize your subjects and coursework in one focused workspace.</p>
+          <Link className="ai-button" to="/ai-assistant">Explore CampusAI →</Link>
         </div>
-
-        {/* DEADLINES */}
 
         <div className="panel">
-          <div className="panel-heading">
-            <h2>
-              Upcoming Deadlines
-            </h2>
-
-            <button type="button">
-              View All
-            </button>
-          </div>
-
-          <div className="deadline">
-            <div>
-              <strong>
-                Programming Assignment
-              </strong>
-
-              <p>
-                Programming Fundamentals
-              </p>
+          <div className="panel-heading"><h2>Your subjects</h2><Link className="panel-link" to="/subjects">Manage subjects →</Link></div>
+          {subjects.length ? (
+            <div className="dashboard-subjects">
+              {subjects.slice(0, 4).map((subject) => (
+                <div className="dashboard-subject" key={subject.id}>
+                  <span className="subject-mini-icon">{subject.icon || "📚"}</span>
+                  <div><strong>{subject.name}</strong><p>{subject.code}</p></div>
+                </div>
+              ))}
             </div>
-
-            <span>2 days</span>
-          </div>
-
-          <div className="deadline">
-            <div>
-              <strong>
-                Database Report
-              </strong>
-
-              <p>
-                Database Management
-              </p>
-            </div>
-
-            <span>5 days</span>
-          </div>
-
-          <div className="deadline">
-            <div>
-              <strong>
-                AI Quiz
-              </strong>
-
-              <p>
-                Fundamentals of AI
-              </p>
-            </div>
-
-            <span>8 days</span>
-          </div>
+          ) : (
+            <div className="dashboard-empty"><strong>Your subject list is empty</strong><p>Add your current university subjects to get started.</p><Link className="text-action" to="/subjects">Add your first subject →</Link></div>
+          )}
         </div>
-
-        {/* WEEKLY PROGRESS */}
 
         <div className="panel">
-          <h2>
-            Weekly Progress
-          </h2>
-
-          <div className="progress-item">
-            <div>
-              <span>
-                Programming
-              </span>
-
-              <strong>
-                80%
-              </strong>
-            </div>
-
-            <progress
-              value="80"
-              max="100"
-            />
+          <h2>Keep your momentum</h2>
+          <p className="panel-copy">A little progress every day adds up. Start by recording the work you need to complete.</p>
+          <div className="quick-actions">
+            <Link to="/assignments">＋ Add assignment</Link>
+            <Link to="/subjects">＋ Add subject</Link>
+            <Link to="/study-planner">Open study planner</Link>
           </div>
-
-          <div className="progress-item">
-            <div>
-              <span>
-                Mathematics
-              </span>
-
-              <strong>
-                65%
-              </strong>
-            </div>
-
-            <progress
-              value="65"
-              max="100"
-            />
-          </div>
-
-          <div className="progress-item">
-            <div>
-              <span>
-                Artificial Intelligence
-              </span>
-
-              <strong>
-                72%
-              </strong>
-            </div>
-
-            <progress
-              value="72"
-              max="100"
-            />
-          </div>
+          <p className="data-note">Your information is stored in this browser on this device. Cloud sync is not available yet.</p>
         </div>
-
       </section>
     </>
   );

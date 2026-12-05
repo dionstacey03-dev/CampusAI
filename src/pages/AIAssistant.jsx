@@ -1,5 +1,20 @@
-function AIAssistant() {
-  return <h1>🤖 AI Assistant</h1>;
-}
+import { useState } from "react";
 
+const starters=["Explain a difficult topic simply","Create a 30-minute revision plan","Quiz me with five questions","Turn my notes into flashcards"];
+function buildLocalResponse(prompt){
+ const value=prompt.trim(); if(!value)return "";
+ if(/revision|study plan|schedule/i.test(value))return "Here is a simple 30-minute session:\n\n1. 5 min — Write what you already know.\n2. 15 min — Study one focused concept.\n3. 5 min — Explain it without looking at your notes.\n4. 5 min — Record what to revisit.\n\nAdd the session to Study Planner so you can track it.";
+ if(/quiz|question|test me/i.test(value))return "Quick active-recall check:\n\n1. What is the main idea of the topic?\n2. Why is it useful?\n3. Can you give a real example?\n4. What is a common mistake?\n5. How would you explain it to a beginner?\n\nWrite your answers first, then compare them with your lecture notes.";
+ if(/flashcard|card/i.test(value))return "Flashcard template:\n\nFRONT: What is the key term?\nBACK: Give a one-sentence definition.\n\nFRONT: How does it work?\nBACK: List the main steps.\n\nFRONT: Give an example.\nBACK: Add a practical example from your subject.\n\nPaste your notes into StudyLens to create a more targeted outline.";
+ if(/explain|simple|meaning/i.test(value))return "I can help you break a topic down. Try this structure:\n\n• Definition — What is it?\n• Purpose — Why do we use it?\n• Process — How does it work?\n• Example — Where would you see it?\n• Check — Can you explain it in your own words?\n\nFor an accurate topic-specific explanation, add the exact concept or paste your lecture notes.";
+ return "Let's work through that step by step. Start by identifying the goal, list what you already know, and separate the topic into smaller ideas. If you share the exact subject and your notes, I can help structure a focused study guide.\n\nNote: this is CampusAI's offline study helper, not a connected generative-AI service.";
+}
+function AIAssistant(){
+ const [prompt,setPrompt]=useState(""); const [messages,setMessages]=useState([{role:"assistant",text:"Hi! I'm your CampusAI offline study helper. I can suggest revision structures, active-recall questions, and flashcard templates. I don't connect to an AI model yet, so I won't pretend to generate verified answers."}]);
+ function send(value=prompt){const question=value.trim();if(!question)return;setMessages(curr=>[...curr,{role:"user",text:question},{role:"assistant",text:buildLocalResponse(question)}]);setPrompt("")}
+ return <div className="feature-page assistant-page"><div className="subjects-header"><div><p className="welcome">YOUR LEARNING SPACE</p><h1 className="page-title">✦ Study Assistant</h1><p className="page-description">Plan revision, practise active recall, and structure your learning.</p></div><span className="offline-pill">OFFLINE MODE</span></div>
+ <section className="panel assistant-shell"><div className="assistant-messages" aria-live="polite">{messages.map((m,i)=><div key={i} className={m.role==="user"?"chat-message user-message":"chat-message assistant-message"}><span>{m.role==="user"?"YOU":"CAMPUSAI"}</span><p>{m.text}</p></div>)}</div><div className="assistant-starters">{starters.map(s=><button key={s} type="button" onClick={()=>send(s)}>{s}</button>)}</div><form className="assistant-composer" onSubmit={e=>{e.preventDefault();send()}}><input value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Ask for a revision structure..." maxLength={500} aria-label="Message study helper"/><button className="primary-button" type="submit" disabled={!prompt.trim()}>Send</button></form></section>
+ <p className="data-note">No messages are sent to a server. Connect a secure backend and AI provider to enable genuine AI-generated responses.</p>
+ </div>
+}
 export default AIAssistant;
